@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irregular Verb Conjugation Practice (Part 2)</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Load Inter Font, Noto Sans KR, SC, JP for multilingual support */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans JP', sans-serif;
+        }
+
+        /* Styles for 3D flip effect */
+        .card-container {
+            perspective: 1000px; /* Perspective for 3D effect */
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s;
+            transform-style: preserve-3d;
+        }
+
+        /* Flip the card 180 degrees on the Y-axis when 'is-flipped' class is added */
+        .card-container.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Safari */
+            backface-visibility: hidden; /* Hide the back side */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 1.5rem; /* 24px */
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+        }
+
+        .card-front {
+            background-color: #DBEAFE; /* Blue-100 */
+            color: #111827; /* gray-900 */
+        }
+
+        .card-back {
+            background-color: #1F2937; /* Dark gray */
+            color: white;
+            transform: rotateY(180deg); /* Pre-rotate the back side */
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col justify-center items-center p-4">
+
+    <div class="w-full max-w-lg mx-auto">
+        <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-6">
+            Irregular Verb Conjugation Practice
+            <span class="block text-base font-normal text-gray-500">(Part 2: Words 88-128)</span>
+        </h1>
+
+        <!-- Flashcard Container -->
+        <div id="flashcard-container" class="card-container w-full h-96 rounded-3xl cursor-pointer">
+            <div id="flashcard-inner" class="card-inner w-full h-full">
+                
+                <!-- Card Front (Original Verb + Translations) -->
+                <div class="card-front">
+                    <div id="card-front-content" class="text-center w-full space-y-4">
+                        <p class="text-lg font-medium text-blue-800">Original Verb</p>
+                        <h2 id="front-english-word" class="text-5xl md:text-6xl font-extrabold text-blue-900 break-all">
+                            SELL
+                        </h2>
+                        <div class="mt-6 space-y-2 text-xl text-left mx-auto max-w-xs">
+                            <p><span class="font-semibold">🇰🇷 Korean:</span> <span id="korean-word"></span></p>
+                            <p><span class="font-semibold">🇨🇳 Mandarin:</span> <span id="mandarin-word"></span></p>
+                            <p><span class="font-semibold">🇯🇵 Japanese:</span> <span id="japanese-word"></span></p>
+                        </div>
+                        <p class="text-gray-600 mt-4 text-sm text-center">
+                            (Click to reveal 3 forms)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card Back (Verb Conjugations - Multi-line, Lowercase) -->
+                <div class="card-back">
+                    <div id="card-back-content" class="text-center flex flex-col justify-center items-center h-full space-y-4 w-full">
+                        
+                        <!-- Original Verb -->
+                        <div class="w-full">
+                            <p class="text-sm font-medium text-gray-400 mb-1">Original Verb</p>
+                            <h2 id="back-original" class="text-3xl md:text-4xl font-extrabold text-white break-words"></h2>
+                        </div>
+                        
+                        <div class="h-px w-2/3 bg-gray-600"></div> <!-- Separator -->
+
+                        <!-- Simple Past -->
+                        <div class="w-full">
+                            <p class="text-sm font-medium text-gray-400 mb-1">Simple Past</p>
+                            <h2 id="back-past" class="text-3xl md:text-4xl font-extrabold text-yellow-400 break-words"></h2>
+                        </div>
+                        
+                        <div class="h-px w-2/3 bg-gray-600"></div> <!-- Separator -->
+
+                        <!-- Past Participle -->
+                        <div class="w-full">
+                            <p class="text-sm font-medium text-gray-400 mb-1">Past Participle</p>
+                            <h2 id="back-pp" class="text-3xl md:text-4xl font-extrabold text-green-400 break-words"></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Counter -->
+        <div id="card-counter" class="text-center text-gray-600 mt-4 text-lg font-medium">
+            Card 1 / 41
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between mt-6 space-x-4">
+            <button id="prev-btn" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-6 rounded-lg shadow transition-colors duration-200">
+                Previous
+            </button>
+            <button id="next-btn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow transition-colors duration-200">
+                Next
+            </button>
+        </div>
+
+        <!-- Shuffle Button -->
+        <div class="mt-4">
+            <button id="shuffle-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow transition-colors duration-200">
+                Shuffle Cards
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data structure: { english: Original, past: Simple Past, pp: Past Participle, korean: Meaning, mandarin: Pinyin, japanese: Romanized/Kanji }
+        const vocabulary = [
+            { english: "sell", past: "sold", pp: "sold", korean: "팔다", mandarin: "卖 (mài)", japanese: "売る (uru)" },
+            { english: "send", past: "sent", pp: "sent", korean: "보내다", mandarin: "发送 (fā sòng)", japanese: "送る (okuru)" },
+            { english: "set", past: "set", pp: "set", korean: "놓다, 설정하다", mandarin: "设置 (shè zhì)", japanese: "置く (oku)" },
+            { english: "shake", past: "shook", pp: "shaken", korean: "흔들다", mandarin: "摇 (yáo)", japanese: "振る (furu)" },
+            { english: "shall", past: "should", pp: "-", korean: "~일 것이다", mandarin: "将 (jiāng)", japanese: "でしょう (deshō)" },
+            { english: "shoot", past: "shot", pp: "shot", korean: "쏘다", mandarin: "射击 (shè jī)", japanese: "撃つ (utsu)" },
+            { english: "show", past: "showed", pp: "shown (showed)", korean: "보여주다", mandarin: "展示 (zhǎn shì)", japanese: "見せる (miseru)" },
+            { english: "shrink", past: "shrank", pp: "shrunk", korean: "줄어들다", mandarin: "收缩 (shōu suō)", japanese: "縮む (chijimu)" },
+            { english: "shut", past: "shut", pp: "shut", korean: "닫다", mandarin: "关闭 (guān bì)", japanese: "閉める (shimeru)" },
+            { english: "sing", past: "sang", pp: "sung", korean: "노래하다", mandarin: "唱 (chàng)", japanese: "歌う (utau)" },
+            { english: "sink", past: "sank", pp: "sunk", korean: "가라앉다", mandarin: "下沉 (xià chén)", japanese: "沈む (shizumu)" },
+            { english: "sit", past: "sat", pp: "sat", korean: "앉다", mandarin: "坐 (zuò)", japanese: "座る (suwaru)" },
+            { english: "sleep", past: "slept", pp: "slept", korean: "자다", mandarin: "睡觉 (shuì jiào)", japanese: "眠る (nemuru)" },
+            { english: "slide", past: "slid", pp: "slid", korean: "미끄러지다", mandarin: "滑动 (huá dòng)", japanese: "滑る (suberu)" },
+            { english: "smell", past: "smelt (smelled)", pp: "smelt (smelled)", korean: "냄새 맡다", mandarin: "闻 (wén)", japanese: "嗅ぐ (kagu)" },
+            { english: "speak", past: "spoke", pp: "spoken", korean: "말하다", mandarin: "说话 (shuō huà)", japanese: "話す (hanasu)" },
+            { english: "spell", past: "spelt (spelled)", pp: "spelt (spelled)", korean: "철자를 쓰다", mandarin: "拼写 (pīn xiě)", japanese: "つづる (tsuzuru)" },
+            { english: "spend", past: "spent", pp: "spent", korean: "쓰다, 소비하다", mandarin: "花费 (huā fèi)", japanese: "費やす (tsuiyasu)" },
+            { english: "spill", past: "spilt (spilled)", pp: "spilt (spilled)", korean: "쏟다", mandarin: "溢出 (yì chū)", japanese: "こぼす (kobosu)" },
+            { english: "spin", past: "spun", pp: "spun", korean: "돌다", mandarin: "旋转 (xuán zhuǎn)", japanese: "回る (mawaru)" },
+            { english: "split", past: "split", pp: "split", korean: "쪼개다", mandarin: "分裂 (fēn liè)", japanese: "割る (waru)" },
+            { english: "spoil", past: "spoilt (spoiled)", pp: "spoilt (spoiled)", korean: "망치다", mandarin: "溺爱 (nì ài)", japanese: "台無しにする (dainashi)" },
+            { english: "spread", past: "spread", pp: "spread", korean: "펼치다", mandarin: "传播 (chuán bō)", japanese: "広げる (hirogeru)" },
+            { english: "stand", past: "stood", pp: "stood", korean: "서다", mandarin: "站立 (zhàn lì)", japanese: "立つ (tatsu)" },
+            { english: "steal", past: "stole", pp: "stolen", korean: "훔치다", mandarin: "偷 (tōu)", japanese: "盗む (nusumu)" },
+            { english: "stick", past: "stuck", pp: "stuck", korean: "찌르다, 붙다", mandarin: "刺 (cì), 粘 (zhān)", japanese: "突き刺す (tsukisasu)" },
+            { english: "sting", past: "stung", pp: "stung", korean: "찌르다, 쏘다", mandarin: "刺 (cì)", japanese: "刺す (sasu)" },
+            { english: "swear", past: "swore", pp: "sworn", korean: "맹세하다", mandarin: "发誓 (fā shì)", japanese: "誓う (chikau)" },
+            { english: "sweat", past: "sweat (sweated)", pp: "sweat (sweated)", korean: "땀을 흘리다", mandarin: "出汗 (chū hàn)", japanese: "汗をかく (ase o kaku)" },
+            { english: "swim", past: "swam", pp: "swum", korean: "수영하다", mandarin: "游泳 (yóu yǒng)", japanese: "泳ぐ (oyogu)" },
+            { english: "swing", past: "swung", pp: "swung", korean: "흔들다", mandarin: "摇摆 (yáo bǎi)", japanese: "揺らす (yurasu)" },
+            { english: "take", past: "took", pp: "taken", korean: "가져가다", mandarin: "拿 (ná)", japanese: "取る (toru)" },
+            { english: "teach", past: "taught", pp: "taught", korean: "가르치다", mandarin: "教 (jiāo)", japanese: "教える (oshieru)" },
+            { english: "tear", past: "tore", pp: "torn", korean: "찢다", mandarin: "撕 (sī)", japanese: "裂く (saku)" },
+            { english: "tell", past: "told", pp: "told", korean: "말하다", mandarin: "告诉 (gào sù)", japanese: "伝える (tsutaeru)" },
+            { english: "think", past: "thought", pp: "thought", korean: "생각하다", mandarin: "想 (xiǎng)", japanese: "思う (omou)" },
+            { english: "throw", past: "threw", pp: "thrown", korean: "던지다", mandarin: "扔 (rēng)", japanese: "投げる (nageru)" },
+            { english: "wake", past: "woke (waked)", pp: "woken (waked)", korean: "깨다", mandarin: "醒 (xǐng)", japanese: "目覚める (mezameru)" },
+            { english: "wear", past: "wore", pp: "worn", korean: "입다", mandarin: "穿 (chuān)", japanese: "着る (kiru)" },
+            { english: "win", past: "won", pp: "won", korean: "이기다", mandarin: "赢 (yíng)", japanese: "勝つ (katsu)" },
+            { english: "write", past: "wrote", pp: "written", korean: "쓰다", mandarin: "写 (xiě)", japanese: "書く (kaku)" }
+        ];
+
+        let currentCardIndex = 0;
+        let shuffledVocabulary = [...vocabulary]; // Clone the original array
+
+        // Get DOM elements
+        const cardContainer = document.getElementById('flashcard-container');
+        
+        // Card Front Elements
+        const frontEnglishEl = document.getElementById('front-english-word');
+        const koreanWordEl = document.getElementById('korean-word');
+        const mandarinWordEl = document.getElementById('mandarin-word');
+        const japaneseWordEl = document.getElementById('japanese-word');
+        
+        // Card Back Elements
+        const backOriginalEl = document.getElementById('back-original');
+        const backPastEl = document.getElementById('back-past');
+        const backPpEl = document.getElementById('back-pp');
+
+        const cardCounterEl = document.getElementById('card-counter');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+
+        // Function to load card content
+        function loadCard(index) {
+            if (index < 0 || index >= shuffledVocabulary.length) return;
+
+            currentCardIndex = index;
+            const cardData = shuffledVocabulary[index];
+
+            // Card Front
+            frontEnglishEl.textContent = cardData.english.toUpperCase();
+            koreanWordEl.textContent = cardData.korean;
+            mandarinWordEl.textContent = cardData.mandarin;
+            japaneseWordEl.textContent = cardData.japanese;
+            
+            // Card Back (Lowercase)
+            backOriginalEl.textContent = cardData.english.toLowerCase();
+            backPastEl.textContent = cardData.past.toLowerCase();
+            backPpEl.textContent = cardData.pp.toLowerCase();
+
+            // Update counter 
+            cardCounterEl.textContent = `Card ${index + 1} / ${shuffledVocabulary.length}`;
+
+            // Reset card to front face
+            cardContainer.classList.remove('is-flipped');
+        }
+
+        // Function to flip card
+        function flipCard() {
+            cardContainer.classList.toggle('is-flipped');
+        }
+
+        // Show next card
+        function nextCard() {
+            const nextIndex = (currentCardIndex + 1) % shuffledVocabulary.length;
+            loadCard(nextIndex);
+        }
+
+        // Show previous card
+        function prevCard() {
+            const prevIndex = (currentCardIndex - 1 + shuffledVocabulary.length) % shuffledVocabulary.length;
+            loadCard(prevIndex);
+        }
+
+        // Shuffle cards (Fisher-Yates algorithm)
+        function shuffleCards() {
+            let m = shuffledVocabulary.length, t, i;
+            while (m) {
+                i = Math.floor(Math.random() * m--);
+                t = shuffledVocabulary[m];
+                shuffledVocabulary[m] = shuffledVocabulary[i];
+                shuffledVocabulary[i] = t;
+            }
+            loadCard(0);
+        }
+
+        // Event Listeners
+        cardContainer.addEventListener('click', flipCard);
+        nextBtn.addEventListener('click', nextCard);
+        prevBtn.addEventListener('click', prevCard);
+        shuffleBtn.addEventListener('click', shuffleCards);
+
+        // On page load, shuffle and display the first card
+        shuffleCards();
+        loadCard(0);
+    </script>
+</body>
+</html>
