@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Irregular Verb Conjugation Practice (Part 2)</title>
+    <title>Irregular Verb Forms Practice</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -45,35 +45,65 @@
             align-items: center;
             border-radius: 1.5rem; /* 24px */
             box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            padding: 1.5rem;
+            padding: 1.5rem; 
         }
 
         .card-front {
-            background-color: #DBEAFE; /* Blue-100 */
+            background-color: #DBEAFE; /* Blue-100 for clarity */
             color: #111827; /* gray-900 */
         }
 
         .card-back {
-            background-color: #1F2937; /* Dark gray */
+            background-color: #1F2937; /* Dark gray for high contrast */
             color: white;
             transform: rotateY(180deg); /* Pre-rotate the back side */
-            padding: 2rem;
+            padding: 2rem; 
         }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen flex flex-col justify-center items-center p-4">
 
-    <div class="w-full max-w-lg mx-auto">
+    <!-- Smart Copyright & Contact Badge (Hover to expand) -->
+    <div class="fixed top-4 right-4 z-[9999] group flex flex-col items-end font-sans">
+      <!-- Collapsed Badge -->
+      <div class="bg-orange-500 text-white font-bold text-sm sm:text-base px-4 py-2 rounded-full shadow-md cursor-help opacity-90 group-hover:opacity-100 transition-opacity flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        © Ms. Hana
+      </div>
+      
+      <!-- Expanded Info Box -->
+      <div class="mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 text-sm text-slate-600 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top-right">
+        <h3 class="font-black text-slate-800 text-base mb-2 border-b border-slate-100 pb-2">© Hana (Hyuna) Gu</h3>
+        <ul class="space-y-2 mb-4 text-xs sm:text-sm">
+          <li class="flex items-start gap-2">
+            <span class="text-green-500 font-bold">✓</span>
+            <span>Free for <b>student self-study</b> and practice.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-red-500 font-bold">✗</span>
+            <span><b>Classroom use by other educators</b> requires explicit permission.</span>
+          </li>
+        </ul>
+        <div class="pt-3 border-t border-slate-100 text-xs sm:text-sm bg-slate-50 p-3 rounded-lg">
+          <p class="font-bold text-slate-700 mb-1">Need more levels or topics?</p>
+          <p>Contact for full access & licensing:<br>
+            <a href="mailto:hanagu.teaching@gmail.com" class="text-blue-600 font-bold hover:underline break-all">hanagu.teaching@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full max-w-lg mx-auto mt-6">
+        <!-- 수정된 깔끔한 영어 전용 제목 -->
         <h1 class="text-2xl md:text-3xl font-bold text-center text-gray-800 mb-6">
-            Irregular Verb Conjugation Practice
-            <span class="block text-base font-normal text-gray-500">(Part 2: Words 88-128)</span>
+            Irregular Verb Forms Practice
         </h1>
 
-        <!-- Flashcard Container -->
-        <div id="flashcard-container" class="card-container w-full h-96 rounded-3xl cursor-pointer">
+        <!-- Flashcard Container (Increased height to accommodate definition) -->
+        <div id="flashcard-container" class="card-container w-full h-[480px] md:h-[520px] rounded-3xl cursor-pointer">
             <div id="flashcard-inner" class="card-inner w-full h-full">
                 
-                <!-- Card Front (Original Verb + Translations) -->
+                <!-- Card Front (Original Verb + Def + Translations) -->
                 <div class="card-front">
                     <!-- Audio Button (Front) -->
                     <button onclick="playFrontTTS(event)" class="absolute top-4 right-4 p-3 bg-blue-200 text-blue-700 rounded-full hover:bg-blue-300 transition shadow-sm z-10" title="Listen to pronunciation">
@@ -84,18 +114,39 @@
                         </svg>
                     </button>
 
-                    <div id="card-front-content" class="text-center w-full space-y-4">
-                        <p class="text-lg font-medium text-blue-800">Original Verb</p>
-                        <h2 id="front-english-word" class="text-5xl md:text-6xl font-extrabold text-blue-900 break-all">
-                            SELL
+                    <div id="card-front-content" class="text-center w-full flex flex-col items-center mt-4">
+                        <p class="text-lg font-medium text-blue-800 mb-2">Original Verb (Infinitive)</p>
+                        <!-- 대문자(uppercase) 클래스 제거 및 소문자 스타일(lowercase) 설정 -->
+                        <h2 id="front-english-word" class="text-5xl md:text-6xl font-extrabold text-blue-900 break-all lowercase mb-4">
+                            sell
                         </h2>
-                        <div class="mt-6 space-y-2 text-xl text-left mx-auto max-w-xs">
-                            <p><span class="font-semibold">🇰🇷 Korean:</span> <span id="korean-word"></span></p>
-                            <p><span class="font-semibold">🇨🇳 Mandarin:</span> <span id="mandarin-word"></span></p>
-                            <p><span class="font-semibold">🇯🇵 Japanese:</span> <span id="japanese-word"></span></p>
+
+                        <!-- English Definition Box -->
+                        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-left w-full max-w-sm shadow-sm mb-5">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-blue-500 block mb-1">English Definition</span>
+                            <p id="english-def" class="text-sm sm:text-base font-semibold text-slate-700 leading-snug">
+                                to give something to someone in exchange for money
+                            </p>
                         </div>
-                        <p class="text-gray-600 mt-4 text-sm text-center">
-                            (Click to reveal 3 forms)
+
+                        <!-- 3-Language Translations -->
+                        <div class="space-y-2 text-lg text-left w-full max-w-sm">
+                            <div class="flex items-center gap-3 bg-white p-2 rounded-lg border border-blue-100 shadow-sm">
+                                <span class="px-2 py-0.5 bg-blue-100 text-blue-700 font-bold rounded text-xs w-10 text-center shrink-0">KR</span>
+                                <span id="korean-word" class="font-bold text-slate-700"></span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white p-2 rounded-lg border border-blue-100 shadow-sm">
+                                <span class="px-2 py-0.5 bg-red-100 text-red-700 font-bold rounded text-xs w-10 text-center shrink-0">CN</span>
+                                <span id="mandarin-word" class="font-bold text-slate-700"></span>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white p-2 rounded-lg border border-blue-100 shadow-sm">
+                                <span class="px-2 py-0.5 bg-emerald-100 text-emerald-700 font-bold rounded text-xs w-10 text-center shrink-0">JP</span>
+                                <span id="japanese-word" class="font-bold text-slate-700"></span>
+                            </div>
+                        </div>
+                        
+                        <p class="text-blue-500 mt-6 text-sm text-center font-medium">
+                            (Click to reveal Simple Past and Past Participle forms)
                         </p>
                     </div>
                 </div>
@@ -111,7 +162,7 @@
                         </svg>
                     </button>
 
-                    <div id="card-back-content" class="text-center flex flex-col justify-center items-center h-full space-y-4 w-full">
+                    <div id="card-back-content" class="text-center flex flex-col justify-center items-center h-full space-y-5">
                         
                         <!-- Original Verb -->
                         <div class="w-full">
@@ -155,7 +206,7 @@
         </div>
 
         <!-- Shuffle Button -->
-        <div class="mt-4">
+        <div class="mt-4 pb-10">
             <button id="shuffle-btn" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow transition-colors duration-200">
                 Shuffle Cards
             </button>
@@ -163,49 +214,49 @@
     </div>
 
     <script>
-        // Data structure: { english: Original, past: Simple Past, pp: Past Participle, korean: Meaning, mandarin: Pinyin, japanese: Romanized/Kanji }
+        // Data structure: { english: Original, past: Simple Past, pp: Past Participle, korean: Meaning, mandarin: Pinyin, japanese: Romanized/Kanji, def: English Definition }
         const vocabulary = [
-            { english: "sell", past: "sold", pp: "sold", korean: "팔다", mandarin: "卖 (mài)", japanese: "売る (uru)" },
-            { english: "send", past: "sent", pp: "sent", korean: "보내다", mandarin: "发送 (fā sòng)", japanese: "送る (okuru)" },
-            { english: "set", past: "set", pp: "set", korean: "놓다, 설정하다", mandarin: "设置 (shè zhì)", japanese: "置く (oku)" },
-            { english: "shake", past: "shook", pp: "shaken", korean: "흔들다", mandarin: "摇 (yáo)", japanese: "振る (furu)" },
-            { english: "shall", past: "should", pp: "-", korean: "~일 것이다", mandarin: "将 (jiāng)", japanese: "でしょう (deshō)" },
-            { english: "shoot", past: "shot", pp: "shot", korean: "쏘다", mandarin: "射击 (shè jī)", japanese: "撃つ (utsu)" },
-            { english: "show", past: "showed", pp: "shown (showed)", korean: "보여주다", mandarin: "展示 (zhǎn shì)", japanese: "見せる (miseru)" },
-            { english: "shrink", past: "shrank", pp: "shrunk", korean: "줄어들다", mandarin: "收缩 (shōu suō)", japanese: "縮む (chijimu)" },
-            { english: "shut", past: "shut", pp: "shut", korean: "닫다", mandarin: "关闭 (guān bì)", japanese: "閉める (shimeru)" },
-            { english: "sing", past: "sang", pp: "sung", korean: "노래하다", mandarin: "唱 (chàng)", japanese: "歌う (utau)" },
-            { english: "sink", past: "sank", pp: "sunk", korean: "가라앉다", mandarin: "下沉 (xià chén)", japanese: "沈む (shizumu)" },
-            { english: "sit", past: "sat", pp: "sat", korean: "앉다", mandarin: "坐 (zuò)", japanese: "座る (suwaru)" },
-            { english: "sleep", past: "slept", pp: "slept", korean: "자다", mandarin: "睡觉 (shuì jiào)", japanese: "眠る (nemuru)" },
-            { english: "slide", past: "slid", pp: "slid", korean: "미끄러지다", mandarin: "滑动 (huá dòng)", japanese: "滑る (suberu)" },
-            { english: "smell", past: "smelt (smelled)", pp: "smelt (smelled)", korean: "냄새 맡다", mandarin: "闻 (wén)", japanese: "嗅ぐ (kagu)" },
-            { english: "speak", past: "spoke", pp: "spoken", korean: "말하다", mandarin: "说话 (shuō huà)", japanese: "話す (hanasu)" },
-            { english: "spell", past: "spelt (spelled)", pp: "spelt (spelled)", korean: "철자를 쓰다", mandarin: "拼写 (pīn xiě)", japanese: "つづる (tsuzuru)" },
-            { english: "spend", past: "spent", pp: "spent", korean: "쓰다, 소비하다", mandarin: "花费 (huā fèi)", japanese: "費やす (tsuiyasu)" },
-            { english: "spill", past: "spilt (spilled)", pp: "spilt (spilled)", korean: "쏟다", mandarin: "溢出 (yì chū)", japanese: "こぼす (kobosu)" },
-            { english: "spin", past: "spun", pp: "spun", korean: "돌다", mandarin: "旋转 (xuán zhuǎn)", japanese: "回る (mawaru)" },
-            { english: "split", past: "split", pp: "split", korean: "쪼개다", mandarin: "分裂 (fēn liè)", japanese: "割る (waru)" },
-            { english: "spoil", past: "spoilt (spoiled)", pp: "spoilt (spoiled)", korean: "망치다", mandarin: "溺爱 (nì ài)", japanese: "台無しにする (dainashi)" },
-            { english: "spread", past: "spread", pp: "spread", korean: "펼치다", mandarin: "传播 (chuán bō)", japanese: "広げる (hirogeru)" },
-            { english: "stand", past: "stood", pp: "stood", korean: "서다", mandarin: "站立 (zhàn lì)", japanese: "立つ (tatsu)" },
-            { english: "steal", past: "stole", pp: "stolen", korean: "훔치다", mandarin: "偷 (tōu)", japanese: "盗む (nusumu)" },
-            { english: "stick", past: "stuck", pp: "stuck", korean: "찌르다, 붙다", mandarin: "刺 (cì), 粘 (zhān)", japanese: "突き刺す (tsukisasu)" },
-            { english: "sting", past: "stung", pp: "stung", korean: "찌르다, 쏘다", mandarin: "刺 (cì)", japanese: "刺す (sasu)" },
-            { english: "swear", past: "swore", pp: "sworn", korean: "맹세하다", mandarin: "发誓 (fā shì)", japanese: "誓う (chikau)" },
-            { english: "sweat", past: "sweat (sweated)", pp: "sweat (sweated)", korean: "땀을 흘리다", mandarin: "出汗 (chū hàn)", japanese: "汗をかく (ase o kaku)" },
-            { english: "swim", past: "swam", pp: "swum", korean: "수영하다", mandarin: "游泳 (yóu yǒng)", japanese: "泳ぐ (oyogu)" },
-            { english: "swing", past: "swung", pp: "swung", korean: "흔들다", mandarin: "摇摆 (yáo bǎi)", japanese: "揺らす (yurasu)" },
-            { english: "take", past: "took", pp: "taken", korean: "가져가다", mandarin: "拿 (ná)", japanese: "取る (toru)" },
-            { english: "teach", past: "taught", pp: "taught", korean: "가르치다", mandarin: "教 (jiāo)", japanese: "教える (oshieru)" },
-            { english: "tear", past: "tore", pp: "torn", korean: "찢다", mandarin: "撕 (sī)", japanese: "裂く (saku)" },
-            { english: "tell", past: "told", pp: "told", korean: "말하다", mandarin: "告诉 (gào sù)", japanese: "伝える (tsutaeru)" },
-            { english: "think", past: "thought", pp: "thought", korean: "생각하다", mandarin: "想 (xiǎng)", japanese: "思う (omou)" },
-            { english: "throw", past: "threw", pp: "thrown", korean: "던지다", mandarin: "扔 (rēng)", japanese: "投げる (nageru)" },
-            { english: "wake", past: "woke (waked)", pp: "woken (waked)", korean: "깨다", mandarin: "醒 (xǐng)", japanese: "目覚める (mezameru)" },
-            { english: "wear", past: "wore", pp: "worn", korean: "입다", mandarin: "穿 (chuān)", japanese: "着る (kiru)" },
-            { english: "win", past: "won", pp: "won", korean: "이기다", mandarin: "赢 (yíng)", japanese: "勝つ (katsu)" },
-            { english: "write", past: "wrote", pp: "written", korean: "쓰다", mandarin: "写 (xiě)", japanese: "書く (kaku)" }
+            { english: "sell", past: "sold", pp: "sold", korean: "팔다", mandarin: "卖 (mài)", japanese: "売る (uru)", def: "to give something to someone in exchange for money" },
+            { english: "send", past: "sent", pp: "sent", korean: "보내다", mandarin: "发送 (fā sòng)", japanese: "送る (okuru)", def: "to cause something to go or be taken to another place" },
+            { english: "set", past: "set", pp: "set", korean: "놓다, 설정하다", mandarin: "设置 (shè zhì)", japanese: "置く (oku)", def: "to put something in a specific place or position" },
+            { english: "shake", past: "shook", pp: "shaken", korean: "흔들다", mandarin: "摇 (yáo)", japanese: "振る (furu)", def: "to move back and forth or up and down quickly" },
+            { english: "shall", past: "should", pp: "-", korean: "~일 것이다", mandarin: "将 (jiāng)", japanese: "でしょう (deshō)", def: "used to express a future plan, offer, or suggestion" },
+            { english: "shoot", past: "shot", pp: "shot", korean: "쏘다", mandarin: "射击 (shè jī)", japanese: "撃つ (utsu)", def: "to fire a weapon like a gun or arrow" },
+            { english: "show", past: "showed", pp: "shown (showed)", korean: "보여주다", mandarin: "展示 (zhǎn shì)", japanese: "見せる (miseru)", def: "to let someone see something or explain it" },
+            { english: "shrink", past: "shrank", pp: "shrunk", korean: "줄어들다", mandarin: "收缩 (shōu suō)", japanese: "縮む (chijimu)", def: "to become smaller in size, especially when washed" },
+            { english: "shut", past: "shut", pp: "shut", korean: "닫다", mandarin: "关闭 (guān bì)", japanese: "閉める (shimeru)", def: "to close something, like a door, window, or box" },
+            { english: "sing", past: "sang", pp: "sung", korean: "노래하다", mandarin: "唱 (chàng)", japanese: "歌う (utau)", def: "to make musical sounds with your voice" },
+            { english: "sink", past: "sank", pp: "sunk", korean: "가라앉다", mandarin: "下沉 (xià chén)", japanese: "沈む (shizumu)", def: "to go down below the surface of water" },
+            { english: "sit", past: "sat", pp: "sat", korean: "앉다", mandarin: "坐 (zuò)", japanese: "座る (suwaru)", def: "to rest your body on a chair, seat, or floor" },
+            { english: "sleep", past: "slept", pp: "slept", korean: "자다", mandarin: "睡觉 (shuì jiào)", japanese: "眠る (nemuru)", def: "to rest with your eyes closed in deep natural state" },
+            { english: "slide", past: "slid", pp: "slid", korean: "미끄러지다", mandarin: "滑动 (huá dòng)", japanese: "滑る (suberu)", def: "to move smoothly along a wet or icy surface" },
+            { english: "smell", past: "smelt (smelled)", pp: "smelt (smelled)", korean: "냄새 맡다", mandarin: "闻 (wén)", japanese: "嗅ぐ (kagu)", def: "to notice a scent using your nose" },
+            { english: "speak", past: "spoke", pp: "spoken", korean: "말하다", mandarin: "说话 (shuō huà)", japanese: "話す (hanasu)", def: "to talk or say words with your voice" },
+            { english: "spell", past: "spelt (spelled)", pp: "spelt (spelled)", korean: "철자를 쓰다", mandarin: "拼写 (pīn xiě)", japanese: "つづる (tsuzuru)", def: "to say or write the letters of a word in order" },
+            { english: "spend", past: "spent", pp: "spent", korean: "쓰다, 소비하다", mandarin: "花费 (huā fèi)", japanese: "費やす (tsuiyasu)", def: "to use money to buy things, or use time" },
+            { english: "spill", past: "spilt (spilled)", pp: "spilt (spilled)", korean: "쏟다", mandarin: "溢出 (yì chū)", japanese: "こぼす (kobosu)", def: "to accidentally flow over the edge of a cup" },
+            { english: "spin", past: "spun", pp: "spun", korean: "돌다", mandarin: "旋转 (xuán zhuǎn)", japanese: "回る (mawaru)", def: "to turn around and around very quickly" },
+            { english: "split", past: "split", pp: "split", korean: "쪼개다", mandarin: "分裂 (fēn liè)", japanese: "割る (waru)", def: "to divide or cut into two or more parts" },
+            { english: "spoil", past: "spoilt (spoiled)", pp: "spoilt (spoiled)", korean: "망치다", mandarin: "溺爱 (nì ài)", japanese: "台無しにする (dainashi)", def: "to ruin the quality of something, or over-pamper a child" },
+            { english: "spread", past: "spread", pp: "spread", korean: "펼치다", mandarin: "传播 (chuán bō)", japanese: "広げる (hirogeru)", def: "to cover an area, or share information widely" },
+            { english: "stand", past: "stood", pp: "stood", korean: "서다", mandarin: "站立 (zhàn lì)", japanese: "立つ (tatsu)", def: "to be on your feet in an upright position" },
+            { english: "steal", past: "stole", pp: "stolen", korean: "훔치다", mandarin: "偷 (tōu)", japanese: "盗む (nusumu)", def: "to take something that does not belong to you" },
+            { english: "stick", past: "stuck", pp: "stuck", korean: "찌르다, 붙다", mandarin: "刺 (cì), 粘 (zhān)", japanese: "突き刺す (tsukisasu)", def: "to attach with glue, or push a sharp point into" },
+            { english: "sting", past: "stung", pp: "stung", korean: "찌르다, 쏘다", mandarin: "刺 (cì)", japanese: "刺す (sasu)", def: "to poke with a sharp part, like a bee or insect" },
+            { english: "swear", past: "swore", pp: "sworn", korean: "맹세하다", mandarin: "发誓 (fā shì)", japanese: "誓う (chikau)", def: "to make a serious promise to tell the truth" },
+            { english: "sweat", past: "sweat (sweated)", pp: "sweat (sweated)", korean: "땀을 흘리다", mandarin: "出汗 (chū hàn)", japanese: "汗をかく (ase o kaku)", def: "to have salty liquid flow from skin when hot" },
+            { english: "swim", past: "swam", pp: "swum", korean: "수영하다", mandarin: "游泳 (yóu yǒng)", japanese: "泳ぐ (oyogu)", def: "to move through water by moving your arms and legs" },
+            { english: "swing", past: "swung", pp: "swung", korean: "흔들다", mandarin: "摇摆 (yáo bǎi)", japanese: "揺らす (yurasu)", def: "to move backward and forward from a fixed point" },
+            { english: "take", past: "took", pp: "taken", korean: "가져가다", mandarin: "拿 (ná)", japanese: "取る (toru)", def: "to reach out and get something with your hand" },
+            { english: "teach", past: "taught", pp: "taught", korean: "가르치다", mandarin: "教 (jiāo)", japanese: "教える (oshieru)", def: "to help someone learn a subject or skill" },
+            { english: "tear", past: "tore", pp: "torn", korean: "찢다", mandarin: "撕 (sī)", japanese: "裂く (saku)", def: "to pull paper or cloth apart into pieces" },
+            { english: "tell", past: "told", pp: "told", korean: "말하다", mandarin: "告诉 (gào sù)", japanese: "伝える (tsutaeru)", def: "to speak words or share information with someone" },
+            { english: "think", past: "thought", pp: "thought", korean: "생각하다", mandarin: "想 (xiǎng)", japanese: "思う (omou)", def: "to use your brain to form ideas or opinions" },
+            { english: "throw", past: "threw", pp: "thrown", korean: "던지다", mandarin: "扔 (rēng)", japanese: "投げる (nageru)", def: "to use your arm to send something through the air" },
+            { english: "wake", past: "woke (waked)", pp: "woken (waked)", korean: "깨다", mandarin: "醒 (xǐng)", japanese: "目覚める (mezameru)", def: "to stop sleeping and open your eyes" },
+            { english: "wear", past: "wore", pp: "worn", korean: "입다", mandarin: "穿 (chuān)", japanese: "着る (kiru)", def: "to have clothes, shoes, or glasses on your body" },
+            { english: "win", past: "won", pp: "won", korean: "이기다", mandarin: "赢 (yíng)", japanese: "勝つ (katsu)", def: "to finish first or score the most in a game" },
+            { english: "write", past: "wrote", pp: "written", korean: "쓰다", mandarin: "写 (xiě)", japanese: "書く (kaku)", def: "to make words on paper with a pen or pencil" }
         ];
 
         let currentCardIndex = 0;
@@ -216,11 +267,12 @@
         
         // Card Front Elements
         const frontEnglishEl = document.getElementById('front-english-word');
+        const englishDefEl = document.getElementById('english-def');
         const koreanWordEl = document.getElementById('korean-word');
         const mandarinWordEl = document.getElementById('mandarin-word');
         const japaneseWordEl = document.getElementById('japanese-word');
         
-        // Card Back Elements
+        // Card Back Element (Conjugations)
         const backOriginalEl = document.getElementById('back-original');
         const backPastEl = document.getElementById('back-past');
         const backPpEl = document.getElementById('back-pp');
@@ -238,12 +290,13 @@
             const cardData = shuffledVocabulary[index];
 
             // Card Front
-            frontEnglishEl.textContent = cardData.english.toUpperCase();
+            frontEnglishEl.textContent = cardData.english.toLowerCase(); // 소문자로 변경
+            englishDefEl.textContent = cardData.def;
             koreanWordEl.textContent = cardData.korean;
             mandarinWordEl.textContent = cardData.mandarin;
             japaneseWordEl.textContent = cardData.japanese;
             
-            // Card Back (Lowercase)
+            // Card Back (Conjugations: Original - Past - Participle)
             backOriginalEl.textContent = cardData.english.toLowerCase();
             backPastEl.textContent = cardData.past.toLowerCase();
             backPpEl.textContent = cardData.pp.toLowerCase();
@@ -275,22 +328,24 @@
         // Shuffle cards (Fisher-Yates algorithm)
         function shuffleCards() {
             let m = shuffledVocabulary.length, t, i;
+
             while (m) {
                 i = Math.floor(Math.random() * m--);
                 t = shuffledVocabulary[m];
                 shuffledVocabulary[m] = shuffledVocabulary[i];
                 shuffledVocabulary[i] = t;
             }
+            
             loadCard(0);
         }
 
         // --- Text-to-Speech (TTS) Functions ---
         function speakText(text) {
             if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel(); // Stop any currently playing audio
+                window.speechSynthesis.cancel();
                 const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = 'en-US';
-                utterance.rate = 0.85; // Slightly slower for better comprehension
+                utterance.rate = 0.85; 
                 window.speechSynthesis.speak(utterance);
             } else {
                 alert("Text-to-speech is not supported in this browser.");
@@ -300,7 +355,6 @@
         function playFrontTTS(event) {
             event.stopPropagation(); // Prevent card from flipping
             const cardData = shuffledVocabulary[currentCardIndex];
-            // Remove text in parentheses
             const textToRead = cardData.english.replace(/\([^)]*\)/g, '').trim();
             speakText(textToRead);
         }
@@ -309,15 +363,12 @@
             event.stopPropagation(); // Prevent card from flipping
             const cardData = shuffledVocabulary[currentCardIndex];
             
-            // Read Original, Past, and Past Participle in sequence
             const orig = cardData.english.replace(/\([^)]*\)/g, '').trim();
             const past = cardData.past.replace(/\([^)]*\)/g, '').trim();
             const pp = cardData.pp.replace(/\([^)]*\)/g, '').trim();
             
             let textToRead = orig;
-            // Add past tense if it's not empty or a hyphen
             if (past && past !== "-") textToRead += ", " + past;
-            // Add past participle if it's not empty or a hyphen
             if (pp && pp !== "-") textToRead += ", " + pp;
             
             speakText(textToRead);
@@ -333,12 +384,5 @@
         shuffleCards();
         loadCard(0);
     </script>
- <!-- Watermark: Ms. Hana's ELL Class -->
-
-  <div class="fixed top-4 right-4 text-slate-300/60 font-bold text-sm sm:text-base tracking-widest pointer-events-none select-none z-[9999]">
-
-    Ms. Hana's ELL Class
-
-  </div>
 </body>
 </html>
